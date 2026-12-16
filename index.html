@@ -71,6 +71,21 @@ details summary{cursor:pointer;font-weight:bold;color:var(--gold);margin:10px 0}
 <p id="safetyPublic"></p>
 </div>
 
+<h2 id="feedbackHeading"></h2>
+<div class="card">
+<p id="feedbackNote"></p>
+<label><input type="checkbox" id="feedbackHelped"><span id="feedbackHelpedLabel"></span></label>
+<p><b id="feedbackConfidence"></b></p>
+<div id="feedbackConfidenceOptions"></div>
+<label><span id="feedbackCommentLabel"></span><textarea id="feedbackComment" maxlength="280" style="min-height:80px;direction:inherit;text-align:inherit"></textarea></label>
+<div class="packbar">
+<button id="feedbackDownload" type="button"></button>
+<a class="btn" id="feedbackIssue" href="https://github.com/tourajtorabtarki/before-github-mistake/issues/new" target="_blank" rel="noopener"></a>
+<button id="feedbackShare" type="button"></button>
+</div>
+<p id="feedbackStatus" role="status"></p>
+</div>
+
 <h2 id="packHeading"></h2>
 <div class="card">
 <p id="packNote"></p>
@@ -105,7 +120,8 @@ const DATA = window.TINA_LOCALES;
 const TOOLS = window.TINA_PACK_TOOLS;
 const FALLBACK = 'en';
 let lang = DATA.manifest.default;
-const state = { checks: new Set(), quiz: null, quizAnswered: false };
+const state = { checks: new Set(), quiz: null, quizAnswered: false, feedbackHelped:false, feedbackConfidence:null, feedbackComment:'' };
+let feedbackStatus = '';
 // Self-service packs imported by the visitor live only in this page.
 const customEntries = [];
 let packStatus = '';
@@ -180,7 +196,64 @@ function render(code) {
   document.querySelector('#safetySecrets').textContent = '⚠️ ' + safety.secrets;
   document.querySelector('#safetyPublic').textContent = '⚠️ ' + safety.public;
   document.querySelector('#footer').textContent = ui.footer;
+  renderFeedback(ui);
   renderPackTools(ui);
+}
+
+// --- Optional anonymous feedback: local only until the visitor acts ---
+function feedbackPayload() {
+  return {
+    schema: 'before-github-mistake-anonymous-feedback-v1',
+    language: lang,
+    helpedAvoidMistake: state.feedbackHelped,
+    confidence: state.feedbackConfidence,
+    checklistCompleted: state.checks.size,
+    checklistTotal: pack(lang).checks.length,
+    quizAnswered: state.quizAnswered,
+    quizCorrect: state.quizAnswered ? state.quiz === 'right' : null,
+    comment: state.feedbackComment.trim()
+  };
+}
+function renderFeedback(ui) {
+  document.querySelector('#feedbackHeading').textContent = ui.feedbackHeading;
+  document.querySelector('#feedbackNote').textContent = ui.feedbackNote;
+  const helped = document.querySelector('#feedbackHelped');
+  helped.checked = state.feedbackHelped;
+  helped.onchange = () => { state.feedbackHelped = helped.checked; };
+  document.querySelector('#feedbackHelpedLabel').textContent = ui.feedbackHelped;
+  document.querySelector('#feedbackConfidence').textContent = ui.feedbackConfidence;
+  const values = ['much-more','a-little-more','no-change'];
+  document.querySelector('#feedbackConfidenceOptions').innerHTML = ui.feedbackConfidenceOptions.map((o,i) =>
+    `<label><input type="radio" name="confidence" value="${values[i]}" ${state.feedbackConfidence === values[i] ? 'checked' : ''}>${esc(o)}</label>`).join('');
+  document.querySelectorAll('input[name=confidence]').forEach(r =>
+    r.onchange = () => { state.feedbackConfidence = r.value; });
+  document.querySelector('#feedbackCommentLabel').textContent = ui.feedbackComment;
+  const comment = document.querySelector('#feedbackComment');
+  comment.value = state.feedbackComment;
+  comment.oninput = () => { state.feedbackComment = comment.value; };
+  const dl = document.querySelector('#feedbackDownload');
+  dl.textContent = ui.feedbackDownload;
+  dl.onclick = () => {
+    downloadJson('anonymous-feedback.json', feedbackPayload());
+    feedbackStatus = ui.feedbackDownloaded;
+    document.querySelector('#feedbackStatus').textContent = feedbackStatus;
+  };
+  const issue = document.querySelector('#feedbackIssue');
+  issue.textContent = ui.feedbackIssue;
+  issue.onclick = () => {
+    const body = encodeURIComponent(JSON.stringify(feedbackPayload(), null, 2));
+    issue.href = 'https://github.com/tourajtorabtarki/before-github-mistake/issues/new?title=' +
+      encodeURIComponent('Anonymous gift feedback') + '&body=' + body;
+  };
+  const share = document.querySelector('#feedbackShare');
+  share.textContent = ui.feedbackShare;
+  share.onclick = async () => {
+    try { await navigator.clipboard.writeText(ui.shareText); }
+    catch (e) { window.prompt(ui.feedbackShare, ui.shareText); }
+    feedbackStatus = ui.feedbackCopied;
+    document.querySelector('#feedbackStatus').textContent = feedbackStatus;
+  };
+  document.querySelector('#feedbackStatus').textContent = feedbackStatus;
 }
 
 // --- Self-service language packs: download / edit / import / export ---

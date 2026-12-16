@@ -121,6 +121,22 @@
    "صداقت Muse"
   ],
   "termsHeading": "ساختار GitHub به زبان ساده",
-  "title": "قبل از اشتباه گیت‌هاب"
+  "title": "قبل از اشتباه گیت‌هاب",
+  "feedbackHeading": "این هدیه به کارت آمد؟ 🎁",
+  "feedbackNote": "اختیاری است: هیچ ردیابی، سرور یا ذخیره‌سازی نداریم. دانلود روی دستگاه خودت می‌ماند. فقط اگر خودت ارسال در GitHub Issue را بزنی پاسخ‌ها منتشر می‌شوند و نام کاربری GitHub تو دیده می‌شود؛ پس آن راه ناشناس نیست. نام، ایمیل یا اطلاعات شخصی ننویس.",
+  "feedbackHelped": "کمک کرد قبل از ساخت مخزن جلوی یک اشتباه را بگیرم",
+  "feedbackConfidence": "حالا برای ساخت مخزن چقدر مطمئن‌تری؟",
+  "feedbackConfidenceOptions": [
+   "خیلی بیشتر",
+   "کمی بیشتر",
+   "فرقی نکرد"
+  ],
+  "feedbackComment": "اگر خواستی، یک جمله بنویس: کدام بخش بیشتر به کارت آمد؟",
+  "feedbackDownload": "دانلود پاسخ ناشناس",
+  "feedbackIssue": "فرستادن داوطلبانه در GitHub Issue (نام کاربری دیده می‌شود)",
+  "feedbackShare": "کپی متن اشتراک هدیه",
+  "feedbackCopied": "متن اشتراک کپی شد ✅",
+  "feedbackDownloaded": "پاسخ ناشناس دانلود شد ✅",
+  "shareText": "قبل از اشتباه گیت‌هاب 🧭 یک هدیهٔ رایگان فارسی/انگلیسی برای تازه‌کارهای GitHub: اسم مخزن، Private/Public، README و Commit را با یک تجربهٔ واقعی و خنده‌دار یاد بگیر. https://github.com/tourajtorabtarki/before-github-mistake"
  }
 }

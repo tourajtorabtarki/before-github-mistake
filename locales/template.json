@@ -121,6 +121,22 @@
    ""
   ],
   "termsHeading": "",
-  "title": ""
+  "title": "",
+  "feedbackHeading": "",
+  "feedbackNote": "",
+  "feedbackHelped": "",
+  "feedbackConfidence": "",
+  "feedbackConfidenceOptions": [
+   "",
+   "",
+   ""
+  ],
+  "feedbackComment": "",
+  "feedbackDownload": "",
+  "feedbackIssue": "",
+  "feedbackShare": "",
+  "feedbackCopied": "",
+  "feedbackDownloaded": "",
+  "shareText": ""
  }
 }

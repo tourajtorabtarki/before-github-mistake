@@ -70,3 +70,13 @@ MIT license; use it and make it better.
 Novelty: UNKNOWN
 Patentability: UNKNOWN
 Reality is the final judge.
+
+## هدیه را امتحان کن / Try the gift 🎁
+
+اگر تازه‌کاری، اول برنامه را باز کن، چک‌لیست و آزمون را انجام بده؛ اگر جلوی یک اشتباه را گرفت، با یک ⭐ ذخیره‌اش کن، برای یک تازه‌کار دیگر بفرست، یا در Issue بگو کدام بخش به کارت آمد. زبان دیگری می‌خواهی؟ بسته‌اش را خودت بساز یا درخواست بده. هیچ ردیابی نداریم؛ بازخورد داخل برنامه اختیاری است و دانلودش روی دستگاه خودت می‌ماند.
+
+If you are a beginner, open the app, finish the checklist and quiz; if it stopped a mistake, save it with a ⭐, send it to another beginner, or tell us in an Issue which part helped. Want another language? Build its pack yourself or request it. We do not track you; in-app feedback is optional and its download stays on your device.
+
+آزمایش اندازه‌گیری ۳۰روزه، بدون ردیابی: [`docs/MEASUREMENT-30-DAY.md`](docs/MEASUREMENT-30-DAY.md) · جدول آمار: [`examples/stats-30-day.csv`](examples/stats-30-day.csv)
+
+30-day measurement experiment, without tracking: [`docs/MEASUREMENT-30-DAY.md`](docs/MEASUREMENT-30-DAY.md) · Stats sheet: [`examples/stats-30-day.csv`](examples/stats-30-day.csv)

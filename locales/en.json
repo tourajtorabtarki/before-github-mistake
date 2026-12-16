@@ -121,6 +121,22 @@
    "Muse tells the truth"
   ],
   "termsHeading": "GitHub structure in plain language",
-  "title": "Before the GitHub Mistake"
+  "title": "Before the GitHub Mistake",
+  "feedbackHeading": "Did this gift help you? 🎁",
+  "feedbackNote": "Optional: no tracking, server, or storage. Download stays on your device. Answers are published only if you choose GitHub Issue, and your GitHub username will be visible, so that route is not anonymous. Do not write your name, email, or personal information.",
+  "feedbackHelped": "It helped me avoid a mistake before creating a repository",
+  "feedbackConfidence": "How much more confident do you feel about creating a repository now?",
+  "feedbackConfidenceOptions": [
+   "Much more",
+   "A little more",
+   "No change"
+  ],
+  "feedbackComment": "Optional, one sentence: which part helped you most?",
+  "feedbackDownload": "Download anonymous feedback",
+  "feedbackIssue": "Voluntarily send in a GitHub Issue (username visible)",
+  "feedbackShare": "Copy gift share text",
+  "feedbackCopied": "Share text copied ✅",
+  "feedbackDownloaded": "Anonymous feedback downloaded ✅",
+  "shareText": "Before the GitHub Mistake 🧭 A free Persian/English gift for GitHub beginners: learn repository names, Private/Public, README, and commits through a real, funny experience. https://github.com/tourajtorabtarki/before-github-mistake"
  }
 }

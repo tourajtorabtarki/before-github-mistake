@@ -29,6 +29,8 @@ REQUIRED = [
     "locales/README.md",
     "docs/LANGUAGE-PACK-STANDARD.md",
     "tools/build-locales.py",
+    "docs/MEASUREMENT-30-DAY.md",
+    "examples/stats-30-day.csv",
 ]
 KEY_PHRASES = {
     "docs/STORY-FA.md": ["قبل از اشتباه گیت‌هاب", "Tina GitHub Compass", "Tina-morphatlas-", "چرا پابلیک؟ الان نه", "خالی هست", "Commit"],
@@ -39,7 +41,8 @@ KEY_PHRASES = {
     "docs/CHECKLIST-EN.md": ["Before the GitHub Mistake", "Tina GitHub Compass", "hidden trailing space", "Private", "README", "commit"],
     "docs/HONEST-NOTES-FA.md": ["قبل از اشتباه گیت‌هاب", "Tina GitHub Compass", "UNKNOWN", "GitHub Actions", "Reality is the final judge"],
     "docs/HONEST-NOTES-EN.md": ["Before the GitHub Mistake", "Tina GitHub Compass", "UNKNOWN", "GitHub Actions", "Reality is the final judge"],
-    "README.md": ["قبل از اشتباه گیت‌هاب", "Before the GitHub Mistake", "Tina GitHub Compass", "locales/README.md"],
+    "README.md": ["قبل از اشتباه گیت‌هاب", "Before the GitHub Mistake", "Tina GitHub Compass", "locales/README.md", "MEASUREMENT-30-DAY.md", "هیچ ردیابی نداریم", "We do not track you"],
+    "docs/MEASUREMENT-30-DAY.md": ["30-Day Gift Measurement", "No analytics script", "owner", "Views", "Clones", "language packs", "Reality is the final judge"],
     "locales/README.md": ["second-person review", "نفر دوم", "demand-driven", "تقاضامحور"],
     "docs/LANGUAGE-PACK-STANDARD.md": ["Tina Language Pack Standard", "هلو بپر تو گلو", "تمام برنامه‌ها و طرح‌های آیندهٔ تینا", "all future Tina apps", "safetyReviewed", "RTL/LTR", "Validation"],
 }
@@ -71,13 +74,18 @@ for path in ROOT.rglob("*"):
                 failures.append(f"possible secret in {path.relative_to(ROOT)}")
 
 html = (ROOT / "index.html").read_text(encoding="utf-8")
+for forbidden in ["localStorage", "sessionStorage", "document.cookie", "google-analytics", "gtag("]:
+    if forbidden in html:
+        failures.append(f"tracking/storage forbidden in index.html: {forbidden}")
 for marker in ['lang="fa"', 'dir="rtl"', 'id="checklist"', 'id="quizBtn"',
                'id="langbar"', "locales/packs.js", "locales/pack-tools.js",
                "document.documentElement.dir", "safetyReviewed",
                'id="dlFa"', 'id="dlEn"', 'id="dlTemplate"', 'id="packFile"',
                'id="packExport"', 'id="packApply"', "validatePack",
                "mergePack", "blankTemplate", "locales/template.json",
-               "https://github.com/tourajtorabtarki/before-github-mistake/tree/main/locales"]:
+               "https://github.com/tourajtorabtarki/before-github-mistake/tree/main/locales",
+               'id="feedbackDownload"', 'id="feedbackShare"', "feedbackPayload",
+               "anonymous-feedback.json", "before-github-mistake/issues/new"]:
     if marker not in html:
         failures.append(f"missing HTML marker: {marker}")
 
