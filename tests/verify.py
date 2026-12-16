@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import json
 from pathlib import Path
 import re
 import sys
@@ -6,20 +7,36 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRED = [
     "README.md",
+    "LICENSE",
     "index.html",
     "docs/STORY-FA.md",
+    "docs/STORY-EN.md",
     "docs/STRUCTURE-FA.md",
+    "docs/STRUCTURE-EN.md",
     "docs/CHECKLIST-FA.md",
+    "docs/CHECKLIST-EN.md",
     "docs/HONEST-NOTES-FA.md",
+    "docs/HONEST-NOTES-EN.md",
     "examples/commit-messages-fa.md",
+    "examples/commit-messages-en.md",
+    "locales/manifest.json",
+    "locales/fa.json",
+    "locales/en.json",
+    "locales/packs.js",
+    "locales/README.md",
+    "tools/build-locales.py",
 ]
 KEY_PHRASES = {
     "docs/STORY-FA.md": ["قبل از اشتباه گیت‌هاب", "Tina GitHub Compass", "Tina-morphatlas-", "چرا پابلیک؟ الان نه", "خالی هست", "Commit"],
+    "docs/STORY-EN.md": ["Before the GitHub Mistake", "Tina GitHub Compass", "Tina-morphatlas-", "Why public? Not now", "It's empty", "commit"],
     "docs/STRUCTURE-FA.md": ["قبل از اشتباه گیت‌هاب", "Tina GitHub Compass", "Repository", "Branch", "Pull Request", "Actions", "License"],
+    "docs/STRUCTURE-EN.md": ["Before the GitHub Mistake", "Tina GitHub Compass", "Repository", "Branch", "Pull Request", "Actions", "License"],
     "docs/CHECKLIST-FA.md": ["قبل از اشتباه گیت‌هاب", "Tina GitHub Compass", "فاصلهٔ پنهان", "Private", "README", "Commit"],
+    "docs/CHECKLIST-EN.md": ["Before the GitHub Mistake", "Tina GitHub Compass", "hidden trailing space", "Private", "README", "commit"],
     "docs/HONEST-NOTES-FA.md": ["قبل از اشتباه گیت‌هاب", "Tina GitHub Compass", "UNKNOWN", "GitHub Actions", "Reality is the final judge"],
-    "README.md": ["قبل از اشتباه گیت‌هاب", "Tina GitHub Compass"],
-    "index.html": ["قبل از اشتباه گیت‌هاب", "Tina GitHub Compass", "چک‌لیست تعاملی", "آزمون کوتاه"],
+    "docs/HONEST-NOTES-EN.md": ["Before the GitHub Mistake", "Tina GitHub Compass", "UNKNOWN", "GitHub Actions", "Reality is the final judge"],
+    "README.md": ["قبل از اشتباه گیت‌هاب", "Before the GitHub Mistake", "Tina GitHub Compass", "locales/README.md"],
+    "locales/README.md": ["second-person review", "نفر دوم", "demand-driven", "تقاضامحور"],
 }
 SECRET_PATTERNS = [
     r"ghp_[A-Za-z0-9]{20,}",
@@ -42,16 +59,76 @@ for rel, phrases in KEY_PHRASES.items():
             failures.append(f"missing phrase {phrase!r} in {rel}")
 
 for path in ROOT.rglob("*"):
-    if path.is_file() and path.suffix.lower() in {".md", ".html", ".py", ".txt", ".json"}:
+    if path.is_file() and path.suffix.lower() in {".md", ".html", ".py", ".txt", ".json", ".js"}:
         text = path.read_text(encoding="utf-8", errors="ignore")
         for pattern in SECRET_PATTERNS:
             if re.search(pattern, text):
                 failures.append(f"possible secret in {path.relative_to(ROOT)}")
 
 html = (ROOT / "index.html").read_text(encoding="utf-8")
-for marker in ['lang="fa"', 'dir="rtl"', 'id="checklist"', 'id="quizBtn"']:
+for marker in ['lang="fa"', 'dir="rtl"', 'id="checklist"', 'id="quizBtn"',
+               'id="langbar"', "locales/packs.js", "document.documentElement.dir",
+               "safetyReviewed"]:
     if marker not in html:
         failures.append(f"missing HTML marker: {marker}")
+
+# Language packs: manifest, parity, direction, safety review policy.
+def key_paths(obj, prefix=""):
+    paths = set()
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            paths |= key_paths(v, f"{prefix}.{k}" if prefix else k)
+    elif isinstance(obj, list):
+        paths.add(prefix + "[]")
+        for item in obj:
+            paths |= key_paths(item, prefix + "[]")
+    else:
+        paths.add(prefix)
+    return paths
+
+manifest = json.loads((ROOT / "locales/manifest.json").read_text(encoding="utf-8"))
+packs = {}
+for entry in manifest["packs"]:
+    packs[entry["code"]] = json.loads(
+        (ROOT / "locales" / entry["file"]).read_text(encoding="utf-8"))
+    meta = packs[entry["code"]]["meta"]
+    if meta["code"] != entry["code"] or meta["dir"] != entry["dir"]:
+        failures.append(f"manifest/meta mismatch for {entry['code']}")
+    if entry["dir"] not in ("rtl", "ltr"):
+        failures.append(f"bad dir for {entry['code']}: {entry['dir']}")
+if packs.get("fa", {}).get("meta", {}).get("dir") != "rtl":
+    failures.append("fa pack must be rtl")
+if packs.get("en", {}).get("meta", {}).get("dir") != "ltr":
+    failures.append("en pack must be ltr")
+
+codes = list(packs)
+if len(codes) >= 2:
+    base = key_paths(packs[codes[0]])
+    for code in codes[1:]:
+        other = key_paths(packs[code])
+        if base != other:
+            failures.append(
+                f"key parity {codes[0]} vs {code}: "
+                f"only-{codes[0]}={sorted(base - other)} only-{code}={sorted(other - base)}")
+    for code in codes:
+        if len(packs[code]["checks"]) != len(packs[codes[0]]["checks"]):
+            failures.append(f"checks length mismatch in {code}")
+        if len(packs[code]["story"]) != len(packs[codes[0]]["story"]):
+            failures.append(f"story length mismatch in {code}")
+        if len(packs[code]["terms"]) != len(packs[codes[0]]["terms"]):
+            failures.append(f"terms length mismatch in {code}")
+
+policy = manifest.get("policy", {})
+for key in ("demandDriven", "wholeAppSwitch", "safetyStrings", "fallback"):
+    if key not in policy:
+        failures.append(f"manifest policy missing {key}")
+if "second-person" not in policy.get("safetyStrings", ""):
+    failures.append("safety policy must require second-person review")
+
+packs_js = (ROOT / "locales/packs.js").read_text(encoding="utf-8")
+for code in codes:
+    if f'"{code}"' not in packs_js:
+        failures.append(f"packs.js missing pack {code} (rerun tools/build-locales.py)")
 
 if failures:
     print("FAIL")
@@ -59,4 +136,5 @@ if failures:
         print("-", failure)
     sys.exit(1)
 
-print(f"PASS: {len(REQUIRED)} required files, key phrases, RTL app markers, secret scan clean")
+print(f"PASS: {len(REQUIRED)} required files, {len(codes)} language packs "
+      f"({', '.join(codes)}) key parity, RTL/LTR, safety policy, secret scan clean")

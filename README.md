@@ -1,40 +1,69 @@
 # قبل از اشتباه گیت‌هاب 🧭
-## Tina GitHub Compass
+## Before the GitHub Mistake · Tina GitHub Compass
 
-راهنمای فارسی، صادقانه و خنده‌دار برای کسانی که مثل تورج تازه وارد GitHub می‌شوند و نمی‌خواهند اشتباه‌های اول راه را تکرار کنند.
+راهنمای صادقانه و خنده‌دار، فارسی و انگلیسی، برای کسانی که تازه وارد GitHub می‌شوند و نمی‌خواهند اشتباه‌های اول راه را تکرار کنند.
 
-این بسته از تجربهٔ واقعی ساخت مخزن خصوصی **Tina-morphatlas-** در ۱۶ دسامبر ۲۰۲۶ ساخته شد؛ جایی که تورج قدم‌به‌قدم با عکس صفحه پیش رفت و Muse هر مرحله را بررسی کرد.
+An honest, funny guide in Persian and English for people new to GitHub who do not want to repeat the first mistakes.
 
-## داخل بسته
+این بسته از تجربهٔ واقعی ساخت مخزن خصوصی **Tina-morphatlas-** در ۱۶ دسامبر ۲۰۲۶ ساخته شد؛ جایی که تورج قدم‌به‌قدم با عکس صفحه پیش رفت و Muse هر مرحله را بررسی کرد. خود این راهنما هدیه است و عمومی منتشر شد تا همه حال کنند. 🎁
 
-- `index.html` — برنامهٔ وب ساده و قابل باز کردن؛ داستان، ساختار GitHub، چک‌لیست تعاملی و آزمون کوتاه.
-- `docs/STORY-FA.md` — داستان کامل تجربهٔ تورج و Muse.
-- `docs/STRUCTURE-FA.md` — معنی Repository، Branch، Commit، README، Issue، Pull Request، Actions، Star، Fork و License به زبان ساده.
-- `docs/CHECKLIST-FA.md` — چک‌لیست قبل، هنگام و بعد از ساخت مخزن.
-- `docs/HONEST-NOTES-FA.md` — یادداشت‌های صادقانهٔ Muse؛ چه چیزی واقعاً اتفاق افتاد و چه چیزی هنوز انجام نشده است.
-- `examples/commit-messages-fa.md` — نمونه پیام Commit خوب و بد.
-- `tests/verify.py` — تست خودکار کامل بودن فایل‌ها، لینک‌های داخلی، نبود راز و وجود بخش‌های کلیدی.
+This package was built from the real experience of creating the private **Tina-morphatlas-** repository on 16 December 2026, where Touraj went step by step with screenshots and Muse checked every stage. This guide itself is a gift, published publicly for everyone to enjoy. 🎁
 
-## اجرا
+## زبان‌ها / Languages
+
+- فارسی و انگلیسی آماده‌اند؛ کل برنامه با یک دکمه عوض می‌شود، با جهت راست‌به‌چپ و چپ‌به‌راست.
+- زبان دیگری می‌خواهی؟ بگو؛ بستهٔ زبانش ساخته و برای دانلود آماده می‌شود.
+- جمله‌های ایمنی تا وقتی نفر دوم بازبینی‌شان نکرده، انگلیسی می‌مانند.
+- جزئیات: [`locales/README.md`](locales/README.md)
+
+- Persian and English are ready; one button switches the whole app, including RTL/LTR direction.
+- Want another language? Tell us; its language pack will be built and made ready to download.
+- Safety strings stay in English until a second person has reviewed them.
+- Details: [`locales/README.md`](locales/README.md)
+
+## داخل بسته / Inside the package
+
+- `index.html` — برنامهٔ وب دوزبانه؛ داستان، ساختار GitHub، چک‌لیست تعاملی و آزمون کوتاه. / Bilingual web app: story, GitHub structure, interactive checklist, quick quiz.
+- `locales/fa.json` · `locales/en.json` · `locales/manifest.json` — بسته‌های زبان و معماری تقاضامحور. / Language packs and the demand-driven architecture.
+- `docs/STORY-FA.md` · `docs/STORY-EN.md` — داستان کامل تجربهٔ تورج و Muse. / The full story of Touraj and Muse.
+- `docs/STRUCTURE-FA.md` · `docs/STRUCTURE-EN.md` — معنی Repository، Branch، Commit، README، Issue، Pull Request، Actions، Star، Fork و License به زبان ساده. / GitHub terms in plain language.
+- `docs/CHECKLIST-FA.md` · `docs/CHECKLIST-EN.md` — چک‌لیست قبل، هنگام و بعد از ساخت مخزن. / Checklist before, during, and after creating a repository.
+- `docs/HONEST-NOTES-FA.md` · `docs/HONEST-NOTES-EN.md` — یادداشت‌های صادقانهٔ Muse. / Muse's honest notes.
+- `examples/commit-messages-fa.md` · `examples/commit-messages-en.md` — نمونه پیام Commit خوب و بد. / Good and bad commit message examples.
+- `tools/build-locales.py` — ساخت `locales/packs.js` از بسته‌های JSON. / Builds `locales/packs.js` from the JSON packs.
+- `tests/verify.py` — تست خودکار فایل‌ها، برابری کلیدهای زبان، نبود راز و بخش‌های کلیدی. / Automated test: files, language-key parity, secret scan, key sections.
+
+## اجرا / Run
 
 فایل `index.html` را در مرورگر باز کنید. اینترنت، نصب و حساب کاربری لازم نیست.
 
-## تست
+Open `index.html` in a browser. No internet, installation, or account needed.
+
+## تست / Test
 
 ```bash
+python3 tools/build-locales.py
 python3 tests/verify.py
 ```
 
-## اصل طلایی
+## اصل طلایی / The golden rule
 
-> Commit زیاد یعنی برنامه خراب بوده؟ نه همیشه!  
-> اگر همهٔ Commitها «درستش کردم، باز خراب شد» باشد، بله.  
+> Commit زیاد یعنی برنامه خراب بوده؟ نه همیشه!
+> اگر همهٔ Commitها «درستش کردم، باز خراب شد» باشد، بله.
 > اگر هر Commit یک قابلیت تازه و تست موفق باشد، یعنی برنامه زنده است و رشد می‌کند.
 
-## وضعیت انتشار
+> Do many commits mean the app was broken? Not always!
+> If every commit says "fixed it, broke again", yes.
+> If each commit is a new feature with a passing test, the app is alive and growing.
 
-این بسته فعلاً محلی است و در GitHub منتشر نشده است. انتشار فقط با دستور مدیر انجام می‌شود.
+## وضعیت انتشار / Publication status
 
-Novelty: UNKNOWN  
-Patentability: UNKNOWN  
+این راهنما در GitHub عمومی است: https://github.com/tourajtorabtarki/before-github-mistake
+مجوز MIT؛ استفاده کنید و بهترش کنید.
+
+This guide is public on GitHub: https://github.com/tourajtorabtarki/before-github-mistake
+MIT license; use it and make it better.
+
+Novelty: UNKNOWN
+Patentability: UNKNOWN
 Reality is the final judge.
