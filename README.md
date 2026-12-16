@@ -12,19 +12,19 @@ This package was built from the real experience of creating the private **Tina-m
 ## زبان‌ها / Languages
 
 - فارسی و انگلیسی آماده‌اند؛ کل برنامه با یک دکمه عوض می‌شود، با جهت راست‌به‌چپ و چپ‌به‌راست.
-- زبان دیگری می‌خواهی؟ بگو؛ بستهٔ زبانش ساخته و برای دانلود آماده می‌شود.
+- زبان دیگری می‌خواهی؟ خودت هم می‌توانی بسازی: داخل برنامه دکمهٔ دانلود بستهٔ فارسی/انگلیسی و قالب خالی هست؛ ترجمه کن، وارد برنامه کن و کل برنامه به زبان تو می‌شود. یا به ما بگو تا آماده‌اش کنیم.
 - جمله‌های ایمنی تا وقتی نفر دوم بازبینی‌شان نکرده، انگلیسی می‌مانند.
 - جزئیات: [`locales/README.md`](locales/README.md)
 
 - Persian and English are ready; one button switches the whole app, including RTL/LTR direction.
-- Want another language? Tell us; its language pack will be built and made ready to download.
+- Want another language? Build it yourself: the app has download buttons for the Persian/English packs and a blank template — translate it, import it, and the whole app switches to your language. Or tell us and we will prepare it.
 - Safety strings stay in English until a second person has reviewed them.
 - Details: [`locales/README.md`](locales/README.md)
 
 ## داخل بسته / Inside the package
 
 - `index.html` — برنامهٔ وب دوزبانه؛ داستان، ساختار GitHub، چک‌لیست تعاملی و آزمون کوتاه. / Bilingual web app: story, GitHub structure, interactive checklist, quick quiz.
-- `locales/fa.json` · `locales/en.json` · `locales/manifest.json` — بسته‌های زبان و معماری تقاضامحور. / Language packs and the demand-driven architecture.
+- `locales/fa.json` · `locales/en.json` · `locales/template.json` · `locales/manifest.json` — بسته‌های زبان، قالب خالی و معماری تقاضامحور؛ داخل برنامه دانلود، ویرایش، وارد کردن و خروجی گرفتن از بسته هست. / Language packs, blank template, and the demand-driven architecture; the app can download, edit, import, and export packs.
 - `docs/STORY-FA.md` · `docs/STORY-EN.md` — داستان کامل تجربهٔ تورج و Muse. / The full story of Touraj and Muse.
 - `docs/STRUCTURE-FA.md` · `docs/STRUCTURE-EN.md` — معنی Repository، Branch، Commit، README، Issue، Pull Request، Actions، Star، Fork و License به زبان ساده. / GitHub terms in plain language.
 - `docs/CHECKLIST-FA.md` · `docs/CHECKLIST-EN.md` — چک‌لیست قبل، هنگام و بعد از ساخت مخزن. / Checklist before, during, and after creating a repository.
@@ -44,6 +44,7 @@ Open `index.html` in a browser. No internet, installation, or account needed.
 ```bash
 python3 tools/build-locales.py
 python3 tests/verify.py
+node tests/pack-tools.test.cjs
 ```
 
 ## اصل طلایی / The golden rule

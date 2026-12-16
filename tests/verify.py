@@ -23,6 +23,9 @@ REQUIRED = [
     "locales/fa.json",
     "locales/en.json",
     "locales/packs.js",
+    "locales/pack-tools.js",
+    "locales/template.json",
+    "tests/pack-tools.test.cjs",
     "locales/README.md",
     "tools/build-locales.py",
 ]
@@ -67,8 +70,12 @@ for path in ROOT.rglob("*"):
 
 html = (ROOT / "index.html").read_text(encoding="utf-8")
 for marker in ['lang="fa"', 'dir="rtl"', 'id="checklist"', 'id="quizBtn"',
-               'id="langbar"', "locales/packs.js", "document.documentElement.dir",
-               "safetyReviewed"]:
+               'id="langbar"', "locales/packs.js", "locales/pack-tools.js",
+               "document.documentElement.dir", "safetyReviewed",
+               'id="dlFa"', 'id="dlEn"', 'id="dlTemplate"', 'id="packFile"',
+               'id="packExport"', 'id="packApply"', "validatePack",
+               "mergePack", "blankTemplate", "locales/template.json",
+               "https://github.com/tourajtorabtarki/before-github-mistake/tree/main/locales"]:
     if marker not in html:
         failures.append(f"missing HTML marker: {marker}")
 
@@ -124,6 +131,15 @@ for key in ("demandDriven", "wholeAppSwitch", "safetyStrings", "fallback"):
         failures.append(f"manifest policy missing {key}")
 if "second-person" not in policy.get("safetyStrings", ""):
     failures.append("safety policy must require second-person review")
+
+template = json.loads((ROOT / "locales/template.json").read_text(encoding="utf-8"))
+if key_paths(template) != key_paths(packs["en"]):
+    failures.append("template.json shape differs from en.json")
+if template["meta"].get("safetyReviewed") is not False:
+    failures.append("template must start safetyReviewed=false")
+if any(v not in ("",) and not (isinstance(v, list) and all(x == "" for x in v))
+       for v in template["ui"].values()):
+    failures.append("template ui values must be blank")
 
 packs_js = (ROOT / "locales/packs.js").read_text(encoding="utf-8")
 for code in codes:

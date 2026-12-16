@@ -19,6 +19,12 @@ button{border:0;border-radius:999px;padding:12px 22px;background:var(--gold);col
 .progress{height:16px;background:#080d27;border-radius:999px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--green));transition:.3s}
 .result{font-weight:bold;color:var(--green)}footer{text-align:center;color:var(--muted);padding:30px}.tag{display:inline-block;border:1px solid var(--violet);border-radius:999px;padding:2px 12px;color:#ddd6ff;margin:4px}
 .safety{border-color:var(--red)}.safety p{color:var(--text)}
+.packbar{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.packbar button,.packbar a.btn{background:#101736;color:var(--text);border:1px solid var(--violet);padding:10px 18px;border-radius:999px;font-weight:bold;text-decoration:none;display:inline-block}
+.packbar button:hover,.packbar a.btn:hover{border-color:var(--gold);color:var(--gold)}
+textarea{width:100%;min-height:220px;direction:ltr;text-align:left;background:#080d27;color:#b9ffe0;border:1px solid #303a7c;border-radius:14px;padding:12px;font-family:monospace;font-size:.85rem}
+details summary{cursor:pointer;font-weight:bold;color:var(--gold);margin:10px 0}
+#packStatus{font-weight:bold}
 @media(max-width:640px){header{padding-top:28px}.card{padding:16px}}
 </style>
 </head>
@@ -64,14 +70,46 @@ button{border:0;border-radius:999px;padding:12px 22px;background:var(--gold);col
 <p id="safetySecrets"></p>
 <p id="safetyPublic"></p>
 </div>
+
+<h2 id="packHeading"></h2>
+<div class="card">
+<p id="packNote"></p>
+<p id="packSteps"></p>
+<div class="packbar">
+<button id="dlFa" type="button"></button>
+<button id="dlEn" type="button"></button>
+<button id="dlTemplate" type="button"></button>
+<a class="btn" href="locales/fa.json" download>fa.json</a>
+<a class="btn" href="locales/en.json" download>en.json</a>
+<a class="btn" href="locales/template.json" download>template.json</a>
+</div>
+<div class="packbar">
+<label class="btn" for="packFile" id="packImportLabel" style="background:#101736;border:1px solid var(--violet);border-radius:999px;padding:10px 18px;font-weight:bold;cursor:pointer"></label>
+<input id="packFile" type="file" accept=".json,application/json" hidden>
+<button id="packExport" type="button"></button>
+<a class="btn" id="packContribute" href="https://github.com/tourajtorabtarki/before-github-mistake/tree/main/locales" target="_blank" rel="noopener"></a>
+</div>
+<p id="packStatus" role="status"></p>
+<details id="packEditor">
+<summary id="packEditSummary"></summary>
+<textarea id="packText" spellcheck="false" aria-label="Language pack JSON"></textarea>
+<div class="packbar"><button id="packApply" type="button"></button></div>
+</details>
+</div>
 </main>
 <footer id="footer"></footer>
 <script src="locales/packs.js"></script>
+<script src="locales/pack-tools.js"></script>
 <script>
 const DATA = window.TINA_LOCALES;
+const TOOLS = window.TINA_PACK_TOOLS;
 const FALLBACK = 'en';
 let lang = DATA.manifest.default;
 const state = { checks: new Set(), quiz: null, quizAnswered: false };
+// Self-service packs imported by the visitor live only in this page.
+const customEntries = [];
+let packStatus = '';
+function esc(s) { return TOOLS.escapeHtml(s); }
 
 function pack(code) { return DATA.packs[code] || DATA.packs[FALLBACK]; }
 function t(code) {
@@ -90,8 +128,8 @@ function render(code) {
   document.title = ui.title + ' | ' + ui.subtitle;
 
   document.querySelector('#langbar').innerHTML =
-    DATA.manifest.packs.map(e =>
-      `<button data-lang="${e.code}" aria-pressed="${e.code === code}">${e.name}</button>`
+    DATA.manifest.packs.concat(customEntries).map(e =>
+      `<button data-lang="${esc(e.code)}" aria-pressed="${e.code === code}">${esc(e.name)}</button>`
     ).join('');
   document.querySelectorAll('#langbar button').forEach(b =>
     b.onclick = () => render(b.dataset.lang));
@@ -100,19 +138,19 @@ function render(code) {
   document.querySelector('#subtitle').textContent = ui.subtitle;
   document.querySelector('#intro').textContent = ui.intro;
   document.querySelector('#tags').innerHTML =
-    ui.tags.map(x => `<span class="tag">${x}</span>`).join('');
-  document.querySelector('#quote').innerHTML = ui.quote;
+    ui.tags.map(x => `<span class="tag">${esc(x)}</span>`).join('');
+  document.querySelector('#quote').innerHTML = esc(ui.quote);
   document.querySelector('#storyHeading').textContent = ui.storyHeading;
   document.querySelector('#story').innerHTML = p.story.map(s =>
-    `<article class="card"><h3>${s.title}</h3><p>${s.body}</p></article>`).join('');
+    `<article class="card"><h3>${esc(s.title)}</h3><p>${esc(s.body)}</p></article>`).join('');
   document.querySelector('#termsHeading').textContent = ui.termsHeading;
   document.querySelector('#terms').innerHTML = p.terms.map(([term, d]) =>
-    `<article class="card"><h3>${term}</h3><p>${d}</p></article>`).join('');
+    `<article class="card"><h3>${esc(term)}</h3><p>${esc(d)}</p></article>`).join('');
 
   document.querySelector('#checklistHeading').textContent = ui.checklistHeading;
   const box = document.querySelector('#checklist');
   box.innerHTML = p.checks.map((c, i) =>
-    `<label><input type="checkbox" data-i="${i}" ${state.checks.has(i) ? 'checked' : ''}>${c}</label>`).join('');
+    `<label><input type="checkbox" data-i="${i}" ${state.checks.has(i) ? 'checked' : ''}>${esc(c)}</label>`).join('');
   box.onchange = e => {
     const i = Number(e.target.dataset.i);
     e.target.checked ? state.checks.add(i) : state.checks.delete(i);
@@ -124,7 +162,7 @@ function render(code) {
   document.querySelector('#quizQuestion').textContent = ui.quizQuestion;
   const values = ['wrong', 'right', 'wrong2'];
   document.querySelector('#quizOptions').innerHTML = ui.quizOptions.map((o, i) =>
-    `<label><input type="radio" name="quiz" value="${values[i]}" ${state.quiz === values[i] ? 'checked' : ''}>${o}</label>`).join('');
+    `<label><input type="radio" name="quiz" value="${values[i]}" ${state.quiz === values[i] ? 'checked' : ''}>${esc(o)}</label>`).join('');
   document.querySelector('#quizBtn').textContent = ui.quizButton;
   document.querySelector('#quizBtn').onclick = () => {
     state.quiz = document.querySelector('input[name=quiz]:checked')?.value || null;
@@ -133,15 +171,104 @@ function render(code) {
   };
   showQuizResult();
 
-  document.querySelector('#honest').innerHTML = ui.honest;
+  document.querySelector('#honest').innerHTML = esc(ui.honest);
   document.querySelector('#languageHeading').textContent = ui.languageHeading;
   document.querySelector('#languageNote').textContent = ui.languageNote;
   // Safety strings: shown from the pack only when reviewed; otherwise English.
-  const entry = DATA.manifest.packs.find(e => e.code === code);
+  const entry = DATA.manifest.packs.concat(customEntries).find(e => e.code === code);
   const safety = entry && entry.safetyReviewed ? p.safety : pack(FALLBACK).safety;
   document.querySelector('#safetySecrets').textContent = '⚠️ ' + safety.secrets;
   document.querySelector('#safetyPublic').textContent = '⚠️ ' + safety.public;
   document.querySelector('#footer').textContent = ui.footer;
+  renderPackTools(ui);
+}
+
+// --- Self-service language packs: download / edit / import / export ---
+function downloadJson(filename, obj) {
+  const blob = new Blob([JSON.stringify(obj, null, 1) + '\n'],
+    { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+function applyImportedPack(input) {
+  const ui = t(lang);
+  const result = TOOLS.validatePack(input, pack(FALLBACK));
+  if (!result.ok) {
+    packStatus = ui.packError.replace('{error}', result.errors.join('; '));
+    render(lang);
+    return;
+  }
+  const merged = TOOLS.mergePack(result.pack, pack(FALLBACK));
+  DATA.packs[merged.meta.code] = merged;
+  const entry = { code: merged.meta.code, name: merged.meta.name,
+                  dir: merged.meta.dir, safetyReviewed: merged.meta.safetyReviewed };
+  const builtIn = DATA.manifest.packs.find(e => e.code === entry.code);
+  if (builtIn) builtIn.safetyReviewed = entry.safetyReviewed;
+  else {
+    const at = customEntries.findIndex(e => e.code === entry.code);
+    if (at >= 0) customEntries[at] = entry; else customEntries.push(entry);
+  }
+  const notes = [ui.packImported
+    .replace('{name}', merged.meta.name).replace('{code}', merged.meta.code)];
+  if (result.missing.length)
+    notes.push(ui.packMissing.replace('{count}', result.missing.length));
+  if (!merged.meta.safetyReviewed) notes.push(ui.packSafetyHeld);
+  packStatus = notes.join(' ');
+  render(merged.meta.code);
+}
+
+function renderPackTools(ui) {
+  document.querySelector('#packHeading').textContent = ui.packHeading;
+  document.querySelector('#packNote').textContent = ui.packNote;
+  document.querySelector('#packSteps').textContent = ui.packSteps;
+  const dlFa = document.querySelector('#dlFa');
+  dlFa.textContent = ui.packDownloadFa;
+  dlFa.onclick = () => downloadJson('fa.json', DATA.packs.fa);
+  const dlEn = document.querySelector('#dlEn');
+  dlEn.textContent = ui.packDownloadEn;
+  dlEn.onclick = () => downloadJson('en.json', DATA.packs.en);
+  const dlTemplate = document.querySelector('#dlTemplate');
+  dlTemplate.textContent = ui.packDownloadTemplate;
+  dlTemplate.onclick = () =>
+    downloadJson('template.json', TOOLS.blankTemplate(pack(FALLBACK)));
+  document.querySelector('#packImportLabel').textContent = ui.packImport;
+  document.querySelector('#packFile').onchange = e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    file.text().then(text => {
+      try { applyImportedPack(JSON.parse(text)); }
+      catch (err) {
+        packStatus = t(lang).packError.replace('{error}', 'invalid JSON');
+        render(lang);
+      }
+    });
+    e.target.value = '';
+  };
+  const exp = document.querySelector('#packExport');
+  exp.textContent = ui.packExport;
+  exp.onclick = () => downloadJson(lang + '.json', pack(lang));
+  document.querySelector('#packContribute').textContent = ui.packContribute;
+  document.querySelector('#packStatus').textContent = packStatus;
+  document.querySelector('#packEditSummary').textContent = ui.packEdit;
+  const editor = document.querySelector('#packEditor');
+  editor.ontoggle = () => {
+    if (editor.open)
+      document.querySelector('#packText').value =
+        JSON.stringify(pack(lang), null, 1);
+  };
+  const apply = document.querySelector('#packApply');
+  apply.textContent = ui.packApplyEdit;
+  apply.onclick = () => {
+    try { applyImportedPack(JSON.parse(document.querySelector('#packText').value)); }
+    catch (err) {
+      packStatus = t(lang).packError.replace('{error}', 'invalid JSON');
+      render(lang);
+    }
+  };
 }
 
 function updateProgress() {

@@ -1,0 +1,126 @@
+{
+ "checks": [
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  ""
+ ],
+ "meta": {
+  "code": "xx",
+  "name": "Your language",
+  "dir": "ltr",
+  "reviewed": false,
+  "safetyReviewed": false
+ },
+ "safety": {
+  "public": "",
+  "reviewNote": "",
+  "secrets": ""
+ },
+ "story": [
+  {
+   "body": "",
+   "title": ""
+  },
+  {
+   "body": "",
+   "title": ""
+  },
+  {
+   "body": "",
+   "title": ""
+  },
+  {
+   "body": "",
+   "title": ""
+  }
+ ],
+ "terms": [
+  [
+   "",
+   ""
+  ],
+  [
+   "",
+   ""
+  ],
+  [
+   "",
+   ""
+  ],
+  [
+   "",
+   ""
+  ],
+  [
+   "",
+   ""
+  ],
+  [
+   "",
+   ""
+  ],
+  [
+   "",
+   ""
+  ],
+  [
+   "",
+   ""
+  ],
+  [
+   "",
+   ""
+  ]
+ ],
+ "ui": {
+  "checkDone": "",
+  "checklistHeading": "",
+  "footer": "",
+  "honest": "",
+  "intro": "",
+  "languageHeading": "",
+  "languageNote": "",
+  "packApplyEdit": "",
+  "packContribute": "",
+  "packDownloadEn": "",
+  "packDownloadFa": "",
+  "packDownloadTemplate": "",
+  "packEdit": "",
+  "packError": "",
+  "packExport": "",
+  "packHeading": "",
+  "packImport": "",
+  "packImported": "",
+  "packMissing": "",
+  "packNote": "",
+  "packSafetyHeld": "",
+  "packSteps": "",
+  "progress": "",
+  "quizButton": "",
+  "quizHeading": "",
+  "quizOptions": [
+   "",
+   "",
+   ""
+  ],
+  "quizQuestion": "",
+  "quizRight": "",
+  "quizWrong": "",
+  "quote": "",
+  "storyHeading": "",
+  "subtitle": "",
+  "tags": [
+   "",
+   "",
+   "",
+   ""
+  ],
+  "termsHeading": "",
+  "title": ""
+ }
+}

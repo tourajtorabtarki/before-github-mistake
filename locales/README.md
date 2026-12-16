@@ -16,9 +16,30 @@ Tell us your language — we will prepare it for you.
   **second-person review**. Until reviewed, they remain in English in that
   pack. Missing keys fall back to English, never to a blank string.
 
-### Add a language
+### Make your own pack in the app (no GitHub needed)
 
-1. Copy `en.json` to `<code>.json` (e.g. `tr.json`, `ar.json`, `es.json`).
+Open `index.html` and scroll to **Make your own language pack 🌍**:
+
+1. Download `fa.json`, `en.json`, or the blank `template.json` with the
+   buttons in the app (direct links:
+   [fa.json](https://github.com/tourajtorabtarki/before-github-mistake/blob/main/locales/fa.json),
+   [en.json](https://github.com/tourajtorabtarki/before-github-mistake/blob/main/locales/en.json),
+   [template.json](https://github.com/tourajtorabtarki/before-github-mistake/blob/main/locales/template.json)).
+2. Translate the values in any text editor — keep the keys. Set
+   `meta.code` (e.g. `tr`), `meta.name`, and `meta.dir` (`rtl`/`ltr`).
+   You can also edit the current pack right inside the app.
+3. Import the `.json` file in the app. It is validated on your device:
+   missing or blank keys stay in English, the whole app switches
+   direction, and safety warnings stay in English until a second person
+   reviews them (`meta.safetyReviewed: true`). Nothing is uploaded.
+4. Export your edited pack from the app to keep or share the file.
+5. Share it with everyone: add `<code>.json` to this folder on GitHub —
+   [locales folder](https://github.com/tourajtorabtarki/before-github-mistake/tree/main/locales) ·
+   [new file](https://github.com/tourajtorabtarki/before-github-mistake/new/main/locales)
+
+### Add a language to the repository
+
+1. Copy `en.json` (or `template.json`) to `<code>.json` (e.g. `tr.json`, `ar.json`, `es.json`).
 2. Translate every value; keep the same keys. Set `meta.dir` correctly
    (`rtl` or `ltr`) and `meta.reviewed` honestly.
 3. Add the pack to `manifest.json`.
@@ -42,9 +63,32 @@ Tell us your language — we will prepare it for you.
   بازبینی شوند؛ تا آن زمان در آن بسته انگلیسی می‌مانند. کلید گمشده به
   انگلیسی برمی‌گردد، هرگز خالی نمی‌ماند.
 
-### افزودن زبان تازه
+### ساخت بستهٔ خودت داخل برنامه (بدون GitHub)
 
-۱. `en.json` را به `<code>.json` کپی کن.
+`index.html` را باز کن و به بخش **بستهٔ زبان خودت را بساز 🌍** برو:
+
+۱. با دکمه‌های داخل برنامه `fa.json`، `en.json` یا قالب خالی
+   `template.json` را دانلود کن (لینک مستقیم:
+   [fa.json](https://github.com/tourajtorabtarki/before-github-mistake/blob/main/locales/fa.json)،
+   [en.json](https://github.com/tourajtorabtarki/before-github-mistake/blob/main/locales/en.json)،
+   [template.json](https://github.com/tourajtorabtarki/before-github-mistake/blob/main/locales/template.json)).
+۲. مقدارها را در هر ویرایشگر متنی ترجمه کن و کلیدها را نگه دار؛
+   `meta.code` (مثل `tr`)، `meta.name` و `meta.dir` (‏`rtl` یا `ltr`) را
+   تنظیم کن. بستهٔ فعلی را داخل خود برنامه هم می‌توانی ویرایش کنی.
+۳. فایل `.json` را داخل برنامه وارد کن. روی دستگاه خودت بررسی می‌شود:
+   کلید گمشده یا خالی انگلیسی می‌ماند، جهت کل برنامه عوض می‌شود و
+   هشدارهای ایمنی تا بازبینی نفر دوم (`meta.safetyReviewed: true`)
+   انگلیسی می‌مانند. چیزی آپلود نمی‌شود.
+۴. از بستهٔ ویرایش‌شده داخل برنامه خروجی بگیر تا فایلش را نگه داری یا
+   به اشتراک بگذاری.
+۵. با همه به اشتراک بگذار: `<code>.json` را به همین پوشه در GitHub
+   اضافه کن —
+   [پوشهٔ locales](https://github.com/tourajtorabtarki/before-github-mistake/tree/main/locales) ·
+   [فایل تازه](https://github.com/tourajtorabtarki/before-github-mistake/new/main/locales)
+
+### افزودن زبان تازه به مخزن
+
+۱. `en.json` یا `template.json` را به `<code>.json` کپی کن.
 ۲. همهٔ مقدارها را ترجمه کن؛ کلیدها همان بمانند و `meta.dir` درست باشد.
 ۳. بسته را به `manifest.json` اضافه کن.
 ۴. `python3 tools/build-locales.py` را اجرا کن تا `packs.js` تازه شود.
