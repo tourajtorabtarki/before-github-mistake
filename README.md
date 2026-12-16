@@ -14,11 +14,13 @@ This package was built from the real experience of creating the private **Tina-m
 - فارسی و انگلیسی آماده‌اند؛ کل برنامه با یک دکمه عوض می‌شود، با جهت راست‌به‌چپ و چپ‌به‌راست.
 - زبان دیگری می‌خواهی؟ خودت هم می‌توانی بسازی: داخل برنامه دکمهٔ دانلود بستهٔ فارسی/انگلیسی و قالب خالی هست؛ ترجمه کن، وارد برنامه کن و کل برنامه به زبان تو می‌شود. یا به ما بگو تا آماده‌اش کنیم.
 - جمله‌های ایمنی تا وقتی نفر دوم بازبینی‌شان نکرده، انگلیسی می‌مانند.
+- این روش قانون همهٔ برنامه‌های آیندهٔ تیناست: [`docs/LANGUAGE-PACK-STANDARD.md`](docs/LANGUAGE-PACK-STANDARD.md) — «هلو بپر تو گلو» 🍑
 - جزئیات: [`locales/README.md`](locales/README.md)
 
 - Persian and English are ready; one button switches the whole app, including RTL/LTR direction.
 - Want another language? Build it yourself: the app has download buttons for the Persian/English packs and a blank template — translate it, import it, and the whole app switches to your language. Or tell us and we will prepare it.
 - Safety strings stay in English until a second person has reviewed them.
+- This method is the rule for all future Tina apps: [`docs/LANGUAGE-PACK-STANDARD.md`](docs/LANGUAGE-PACK-STANDARD.md) — «هلو بپر تو گلو» 🍑
 - Details: [`locales/README.md`](locales/README.md)
 
 ## داخل بسته / Inside the package

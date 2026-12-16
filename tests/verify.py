@@ -27,6 +27,7 @@ REQUIRED = [
     "locales/template.json",
     "tests/pack-tools.test.cjs",
     "locales/README.md",
+    "docs/LANGUAGE-PACK-STANDARD.md",
     "tools/build-locales.py",
 ]
 KEY_PHRASES = {
@@ -40,6 +41,7 @@ KEY_PHRASES = {
     "docs/HONEST-NOTES-EN.md": ["Before the GitHub Mistake", "Tina GitHub Compass", "UNKNOWN", "GitHub Actions", "Reality is the final judge"],
     "README.md": ["قبل از اشتباه گیت‌هاب", "Before the GitHub Mistake", "Tina GitHub Compass", "locales/README.md"],
     "locales/README.md": ["second-person review", "نفر دوم", "demand-driven", "تقاضامحور"],
+    "docs/LANGUAGE-PACK-STANDARD.md": ["Tina Language Pack Standard", "هلو بپر تو گلو", "تمام برنامه‌ها و طرح‌های آیندهٔ تینا", "all future Tina apps", "safetyReviewed", "RTL/LTR", "Validation"],
 }
 SECRET_PATTERNS = [
     r"ghp_[A-Za-z0-9]{20,}",
