@@ -9,6 +9,53 @@
   "",
   ""
  ],
+ "honesty": {
+  "cards": [
+   {
+    "body": "",
+    "title": ""
+   },
+   {
+    "body": "",
+    "title": ""
+   },
+   {
+    "body": "",
+    "title": ""
+   },
+   {
+    "body": "",
+    "title": ""
+   },
+   {
+    "body": "",
+    "title": ""
+   },
+   {
+    "body": "",
+    "title": ""
+   }
+  ],
+  "checks": [
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  "quiz": {
+   "options": [
+    "",
+    "",
+    ""
+   ],
+   "question": "",
+   "right": "",
+   "wrong": ""
+  }
+ },
  "meta": {
   "code": "xx",
   "name": "Your language",
@@ -80,8 +127,27 @@
  "ui": {
   "checkDone": "",
   "checklistHeading": "",
+  "feedbackComment": "",
+  "feedbackConfidence": "",
+  "feedbackConfidenceOptions": [
+   "",
+   "",
+   ""
+  ],
+  "feedbackCopied": "",
+  "feedbackDownload": "",
+  "feedbackDownloaded": "",
+  "feedbackHeading": "",
+  "feedbackHelped": "",
+  "feedbackIssue": "",
+  "feedbackNote": "",
+  "feedbackShare": "",
   "footer": "",
   "honest": "",
+  "honestyChecklistHeading": "",
+  "honestyHeading": "",
+  "honestyIntro": "",
+  "honestyQuizHeading": "",
   "intro": "",
   "languageHeading": "",
   "languageNote": "",
@@ -112,6 +178,7 @@
   "quizRight": "",
   "quizWrong": "",
   "quote": "",
+  "shareText": "",
   "storyHeading": "",
   "subtitle": "",
   "tags": [
@@ -121,22 +188,6 @@
    ""
   ],
   "termsHeading": "",
-  "title": "",
-  "feedbackHeading": "",
-  "feedbackNote": "",
-  "feedbackHelped": "",
-  "feedbackConfidence": "",
-  "feedbackConfidenceOptions": [
-   "",
-   "",
-   ""
-  ],
-  "feedbackComment": "",
-  "feedbackDownload": "",
-  "feedbackIssue": "",
-  "feedbackShare": "",
-  "feedbackCopied": "",
-  "feedbackDownloaded": "",
-  "shareText": ""
+  "title": ""
  }
 }

@@ -9,6 +9,53 @@
   "node_modules, dist, and temporary files will not be published",
   "I reviewed every setting before Create"
  ],
+ "honesty": {
+  "cards": [
+   {
+    "body": "Touraj said: “I thought they come into our GitHub and steal our apps — me with honesty, them without honesty.” The simple truth: in a Public repository everyone can see the code and copy or fork it. That is the nature of public GitHub, not a hidden event.",
+    "title": "1. I thought they would steal our apps 😂"
+   },
+   {
+    "body": "This guide is given under the MIT License: use, change, and share it, as long as the copyright and license notice stay. Forking this gift is not theft; it is exactly what we allowed. MIT gives no warranty, and use is at the user's responsibility.",
+    "title": "2. A gift means clear permission 🎁"
+   },
+   {
+    "body": "Tina MorphAtlas is private, so people cannot see its code. Trade secrets, unpublished inventions, passwords, API keys, and personal data never belong in a public repository. Even Private is not a place for passwords and keys; private means limited access, not a safe.",
+    "title": "3. Secrets stay private 🔐"
+   },
+   {
+    "body": "Commits show who published or changed what, and when. If someone takes the gift without keeping the name and license, GitHub history is clear evidence of the first publication — but it is not a guaranteed court document, and this is not legal advice.",
+    "title": "4. History is our witness 🕰️"
+   },
+   {
+    "body": "No license does not mean “free to use”; it means no clear permission was given. MIT is simple and generous, Apache-2.0 also includes a patent grant, GPL asks modified versions to stay under the same freedoms, and secret code should stay Private. Decide before going Public, not after.",
+    "title": "5. Choose the license deliberately ⚖️"
+   },
+   {
+    "body": "We call a gift a gift, keep secrets private, preserve other people's names, and do not hide limitations. We publish honestly; if someone takes without honesty, the history and license have already recorded our side.",
+    "title": "6. What is our honesty? 🫡"
+   }
+  ],
+  "checks": [
+   "I have decided whether this project is a gift or a secret",
+   "I scanned the full history for passwords, keys, and personal data",
+   "I chose the license deliberately and its text is in the repository",
+   "Other creators and outside sources keep their names and rights",
+   "The README clearly states what use and changes are allowed",
+   "No unpublished invention or trade secret is inside the package",
+   "I know Public means everyone can see and fork the code"
+  ],
+  "quiz": {
+   "options": [
+    "Yes, every fork is theft",
+    "No; that is exactly the MIT gift permission",
+    "We must delete the history"
+   ],
+   "question": "An app is Public under MIT. Someone forks it, improves it, and keeps the name and license notice. Is that theft?",
+   "right": "Correct, boss 🫡 The gift was given with permission and the name and license stayed; that is contribution, not theft.",
+   "wrong": "No, boss 😂 With MIT and the name and license notice kept, forking and improving are allowed."
+  }
+ },
  "meta": {
   "code": "en",
   "dir": "ltr",
@@ -80,8 +127,27 @@
  "ui": {
   "checkDone": "Well done, boss 🫡 You are ready to create the repository; now press Create.",
   "checklistHeading": "Interactive checklist before Create",
+  "feedbackComment": "Optional, one sentence: which part helped you most?",
+  "feedbackConfidence": "How much more confident do you feel about creating a repository now?",
+  "feedbackConfidenceOptions": [
+   "Much more",
+   "A little more",
+   "No change"
+  ],
+  "feedbackCopied": "Share text copied ✅",
+  "feedbackDownload": "Download anonymous feedback",
+  "feedbackDownloaded": "Anonymous feedback downloaded ✅",
+  "feedbackHeading": "Did this gift help you? 🎁",
+  "feedbackHelped": "It helped me avoid a mistake before creating a repository",
+  "feedbackIssue": "Voluntarily send in a GitHub Issue (username visible)",
+  "feedbackNote": "Optional: no tracking, server, or storage. Download stays on your device. Answers are published only if you choose GitHub Issue, and your GitHub username will be visible, so that route is not anonymous. Do not write your name, email, or personal information.",
+  "feedbackShare": "Copy gift share text",
   "footer": "Before the GitHub Mistake · Tina GitHub Compass · Tina World Systems · Reality is the final judge.",
   "honest": "<b>Muse's honest note:</b> built means real code and tests; published means verified at the destination; UNKNOWN means we do not know yet. Do not hide a mistake — turn it into a checklist.",
+  "honestyChecklistHeading": "Honesty checklist before going Public",
+  "honestyHeading": "We are honest — what if they aren't? 😂",
+  "honestyIntro": "Touraj's real experience: if an app is Public, people can see and fork the code. So we give gifts with a clear license and keep secrets private.",
+  "honestyQuizHeading": "Honesty and license quiz",
   "intro": "The real story of Touraj and Muse creating the Tina-morphatlas- repository — with the mistakes, the laughs, and the lessons that stop beginners from repeating them.",
   "languageHeading": "What is your language?",
   "languageNote": "Persian and English are ready. Want another language? Download the pack below, translate it yourself, and import it — or tell us and we will prepare it. Safety strings stay in English until a second person has reviewed them.",
@@ -112,6 +178,7 @@
   "quizRight": "Correct, boss 🫡 Check first, conclude second.",
   "quizWrong": "No, boss 😂 Correct answer: refresh, scroll down, and check the branch and commit count.",
   "quote": "Do many commits mean the app was broken? <b>Not always!</b><br>If every commit says “fixed it, broke again”, yes. If each commit is a new feature with a passing test, the app is alive and growing. 😂",
+  "shareText": "Before the GitHub Mistake 🧭 A free Persian/English gift for GitHub beginners: learn repository names, Private/Public, README, and commits through a real, funny experience. https://github.com/tourajtorabtarki/before-github-mistake",
   "storyHeading": "The story in four scenes",
   "subtitle": "Tina GitHub Compass",
   "tags": [
@@ -121,22 +188,6 @@
    "Muse tells the truth"
   ],
   "termsHeading": "GitHub structure in plain language",
-  "title": "Before the GitHub Mistake",
-  "feedbackHeading": "Did this gift help you? 🎁",
-  "feedbackNote": "Optional: no tracking, server, or storage. Download stays on your device. Answers are published only if you choose GitHub Issue, and your GitHub username will be visible, so that route is not anonymous. Do not write your name, email, or personal information.",
-  "feedbackHelped": "It helped me avoid a mistake before creating a repository",
-  "feedbackConfidence": "How much more confident do you feel about creating a repository now?",
-  "feedbackConfidenceOptions": [
-   "Much more",
-   "A little more",
-   "No change"
-  ],
-  "feedbackComment": "Optional, one sentence: which part helped you most?",
-  "feedbackDownload": "Download anonymous feedback",
-  "feedbackIssue": "Voluntarily send in a GitHub Issue (username visible)",
-  "feedbackShare": "Copy gift share text",
-  "feedbackCopied": "Share text copied ✅",
-  "feedbackDownloaded": "Anonymous feedback downloaded ✅",
-  "shareText": "Before the GitHub Mistake 🧭 A free Persian/English gift for GitHub beginners: learn repository names, Private/Public, README, and commits through a real, funny experience. https://github.com/tourajtorabtarki/before-github-mistake"
+  "title": "Before the GitHub Mistake"
  }
 }

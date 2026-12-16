@@ -64,6 +64,19 @@ details summary{cursor:pointer;font-weight:bold;color:var(--gold);margin:10px 0}
 
 <section class="quote" id="honest"></section>
 
+<h2 id="honestyHeading"></h2>
+<p class="sub" id="honestyIntro" style="margin-inline:0"></p>
+<div class="grid" id="honestyCards"></div>
+<h3 id="honestyChecklistHeading"></h3>
+<div class="card"><div id="honestyChecklist"></div></div>
+<h3 id="honestyQuizHeading"></h3>
+<div class="card">
+<p><b id="honestyQuizQuestion"></b></p>
+<div id="honestyQuizOptions"></div>
+<button id="honestyQuizBtn"></button>
+<p class="result" id="honestyQuizResult"></p>
+</div>
+
 <div class="card safety">
 <h3 id="languageHeading"></h3>
 <p id="languageNote"></p>
@@ -120,7 +133,7 @@ const DATA = window.TINA_LOCALES;
 const TOOLS = window.TINA_PACK_TOOLS;
 const FALLBACK = 'en';
 let lang = DATA.manifest.default;
-const state = { checks: new Set(), quiz: null, quizAnswered: false, feedbackHelped:false, feedbackConfidence:null, feedbackComment:'' };
+const state = { checks: new Set(), honestyChecks: new Set(), honestyQuiz: null, honestyQuizAnswered: false, quiz: null, quizAnswered: false, feedbackHelped:false, feedbackConfidence:null, feedbackComment:'' };
 let feedbackStatus = '';
 // Self-service packs imported by the visitor live only in this page.
 const customEntries = [];
@@ -188,6 +201,7 @@ function render(code) {
   showQuizResult();
 
   document.querySelector('#honest').innerHTML = esc(ui.honest);
+  renderHonesty(p, ui);
   document.querySelector('#languageHeading').textContent = ui.languageHeading;
   document.querySelector('#languageNote').textContent = ui.languageNote;
   // Safety strings: shown from the pack only when reviewed; otherwise English.
@@ -198,6 +212,39 @@ function render(code) {
   document.querySelector('#footer').textContent = ui.footer;
   renderFeedback(ui);
   renderPackTools(ui);
+}
+
+function renderHonesty(p, ui) {
+  const h = p.honesty || pack(FALLBACK).honesty;
+  document.querySelector('#honestyHeading').textContent = ui.honestyHeading;
+  document.querySelector('#honestyIntro').textContent = ui.honestyIntro;
+  document.querySelector('#honestyCards').innerHTML = h.cards.map(c =>
+    `<article class="card"><h3>${esc(c.title)}</h3><p>${esc(c.body)}</p></article>`).join('');
+  document.querySelector('#honestyChecklistHeading').textContent = ui.honestyChecklistHeading;
+  const box = document.querySelector('#honestyChecklist');
+  box.innerHTML = h.checks.map((c, i) =>
+    `<label><input type="checkbox" data-i="${i}" ${state.honestyChecks.has(i) ? 'checked' : ''}>${esc(c)}</label>`).join('');
+  box.onchange = e => {
+    const i = Number(e.target.dataset.i);
+    e.target.checked ? state.honestyChecks.add(i) : state.honestyChecks.delete(i);
+  };
+  document.querySelector('#honestyQuizHeading').textContent = ui.honestyQuizHeading;
+  document.querySelector('#honestyQuizQuestion').textContent = h.quiz.question;
+  const values = ['wrong', 'right', 'wrong2'];
+  document.querySelector('#honestyQuizOptions').innerHTML = h.quiz.options.map((o, i) =>
+    `<label><input type="radio" name="honestyQuiz" value="${values[i]}" ${state.honestyQuiz === values[i] ? 'checked' : ''}>${esc(o)}</label>`).join('');
+  document.querySelector('#honestyQuizBtn').textContent = ui.quizButton;
+  document.querySelector('#honestyQuizBtn').onclick = () => {
+    state.honestyQuiz = document.querySelector('input[name=honestyQuiz]:checked')?.value || null;
+    state.honestyQuizAnswered = true;
+    showHonestyQuizResult();
+  };
+  showHonestyQuizResult();
+}
+function showHonestyQuizResult() {
+  const h = pack(lang).honesty || pack(FALLBACK).honesty;
+  document.querySelector('#honestyQuizResult').textContent =
+    !state.honestyQuizAnswered ? '' : (state.honestyQuiz === 'right' ? h.quiz.right : h.quiz.wrong);
 }
 
 // --- Optional anonymous feedback: local only until the visitor acts ---

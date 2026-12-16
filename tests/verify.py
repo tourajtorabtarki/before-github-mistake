@@ -17,6 +17,8 @@ REQUIRED = [
     "docs/CHECKLIST-EN.md",
     "docs/HONEST-NOTES-FA.md",
     "docs/HONEST-NOTES-EN.md",
+    "docs/HONESTY-FA.md",
+    "docs/HONESTY-EN.md",
     "examples/commit-messages-fa.md",
     "examples/commit-messages-en.md",
     "locales/manifest.json",
@@ -41,7 +43,9 @@ KEY_PHRASES = {
     "docs/CHECKLIST-EN.md": ["Before the GitHub Mistake", "Tina GitHub Compass", "hidden trailing space", "Private", "README", "commit"],
     "docs/HONEST-NOTES-FA.md": ["قبل از اشتباه گیت‌هاب", "Tina GitHub Compass", "UNKNOWN", "GitHub Actions", "Reality is the final judge"],
     "docs/HONEST-NOTES-EN.md": ["Before the GitHub Mistake", "Tina GitHub Compass", "UNKNOWN", "GitHub Actions", "Reality is the final judge"],
-    "README.md": ["قبل از اشتباه گیت‌هاب", "Before the GitHub Mistake", "Tina GitHub Compass", "locales/README.md", "MEASUREMENT-30-DAY.md", "هیچ ردیابی نداریم", "We do not track you"],
+    "README.md": ["قبل از اشتباه گیت‌هاب", "Before the GitHub Mistake", "Tina GitHub Compass", "locales/README.md", "MEASUREMENT-30-DAY.md", "هیچ ردیابی نداریم", "We do not track you", "ما با صداقت، آن‌ها بدون صداقت؟", "HONESTY-FA.md", "HONESTY-EN.md"],
+    "docs/HONESTY-FA.md": ["ما با صداقت، آن‌ها بدون صداقت؟", "Tina GitHub Compass", "MIT", "Fork", "Private", "تاریخچه", "چک‌لیست صداقت قبل از Public", "Reality is the final judge"],
+    "docs/HONESTY-EN.md": ["We Are Honest", "Tina GitHub Compass", "MIT", "fork", "Private", "history", "Honesty checklist before going Public", "Reality is the final judge"],
     "docs/MEASUREMENT-30-DAY.md": ["30-Day Gift Measurement", "No analytics script", "owner", "Views", "Clones", "language packs", "Reality is the final judge"],
     "locales/README.md": ["second-person review", "نفر دوم", "demand-driven", "تقاضامحور"],
     "docs/LANGUAGE-PACK-STANDARD.md": ["Tina Language Pack Standard", "هلو بپر تو گلو", "تمام برنامه‌ها و طرح‌های آیندهٔ تینا", "all future Tina apps", "safetyReviewed", "RTL/LTR", "Validation"],
@@ -85,6 +89,7 @@ for marker in ['lang="fa"', 'dir="rtl"', 'id="checklist"', 'id="quizBtn"',
                "mergePack", "blankTemplate", "locales/template.json",
                "https://github.com/tourajtorabtarki/before-github-mistake/tree/main/locales",
                'id="feedbackDownload"', 'id="feedbackShare"', "feedbackPayload",
+               'id="honestyCards"', 'id="honestyChecklist"', 'id="honestyQuizBtn"', "renderHonesty",
                "anonymous-feedback.json", "before-github-mistake/issues/new"]:
     if marker not in html:
         failures.append(f"missing HTML marker: {marker}")
@@ -134,6 +139,10 @@ if len(codes) >= 2:
             failures.append(f"story length mismatch in {code}")
         if len(packs[code]["terms"]) != len(packs[codes[0]]["terms"]):
             failures.append(f"terms length mismatch in {code}")
+        if len(packs[code]["honesty"]["cards"]) != len(packs[codes[0]]["honesty"]["cards"]):
+            failures.append(f"honesty cards length mismatch in {code}")
+        if len(packs[code]["honesty"]["checks"]) != len(packs[codes[0]]["honesty"]["checks"]):
+            failures.append(f"honesty checks length mismatch in {code}")
 
 policy = manifest.get("policy", {})
 for key in ("demandDriven", "wholeAppSwitch", "safetyStrings", "fallback"):

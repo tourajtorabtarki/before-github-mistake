@@ -170,3 +170,11 @@ The Tina principle:
 GitHub is not scary; every button just has a meaning. Go slowly, take
 screenshots, read the preview, start private, write a good README, and record
 real commits.
+
+## Scene five: We are honest — what if they aren't? 😂
+
+After the guide went public, Touraj asked whether people steal apps from GitHub: "Me with honesty, them without honesty."
+
+The honest answer: in a Public repository everyone can see and fork the code. This guide is an MIT gift, so forking and improving it while keeping the name and license notice is contribution, not theft. Secrets and unpublished inventions stay private; commit history witnesses the first publication.
+
+Full lesson, license choices, before-Public checklist, and quiz: [`HONESTY-EN.md`](HONESTY-EN.md)

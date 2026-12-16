@@ -26,6 +26,8 @@ check('blank template has same shape, empty strings, unreviewed', () => {
   assert.strictEqual(template.story.length, en.story.length);
   assert.strictEqual(template.terms.length, en.terms.length);
   assert.strictEqual(template.checks.length, en.checks.length);
+  assert.strictEqual(template.honesty.cards.length, en.honesty.cards.length);
+  assert.strictEqual(template.honesty.checks.length, en.honesty.checks.length);
   assert.ok(Object.values(template.ui).every(v =>
     v === '' || (Array.isArray(v) && v.every(x => x === ''))));
   const r = tools.validatePack(template, en);
@@ -40,6 +42,7 @@ check('partial custom pack: missing keys fall back to English', () => {
   delete custom.ui.intro;
   custom.ui.footer = '';
   custom.story = custom.story.slice(0, 2);
+  delete custom.honesty;
   const r = tools.validatePack(custom, en);
   assert.strictEqual(r.ok, true);
   assert.ok(r.missing.includes('ui.intro'));
@@ -48,6 +51,8 @@ check('partial custom pack: missing keys fall back to English', () => {
   assert.strictEqual(merged.ui.intro, en.ui.intro);
   assert.strictEqual(merged.ui.footer, en.ui.footer);
   assert.strictEqual(merged.story.length, en.story.length);
+  assert.ok(r.missing.includes('honesty'));
+  assert.deepStrictEqual(merged.honesty, en.honesty);
   assert.strictEqual(merged.meta.dir, 'ltr');
 });
 

@@ -61,6 +61,34 @@
     if (Array.isArray(input.checks)) input.checks.forEach(function (s, i) {
       if (!isStr(s)) errors.push('checks[' + i + '] must be a string');
     });
+    if (input.honesty === undefined) missing.push('honesty');
+    else if (!isObj(input.honesty)) errors.push('honesty must be an object');
+    else {
+      var h = input.honesty, refH = reference.honesty;
+      if (!Array.isArray(h.cards)) errors.push('honesty.cards must be a list');
+      else {
+        if (h.cards.length < refH.cards.length) missing.push('honesty.cards (short)');
+        h.cards.forEach(function (c, i) {
+          if (!isObj(c) || !isStr(c.title) || !isStr(c.body))
+            errors.push('honesty.cards[' + i + '] needs title and body strings');
+        });
+      }
+      if (!Array.isArray(h.checks)) errors.push('honesty.checks must be a list');
+      else {
+        if (h.checks.length < refH.checks.length) missing.push('honesty.checks (short)');
+        h.checks.forEach(function (c, i) {
+          if (!isStr(c)) errors.push('honesty.checks[' + i + '] must be a string');
+        });
+      }
+      if (!isObj(h.quiz)) errors.push('honesty.quiz must be an object');
+      else {
+        ['question', 'right', 'wrong'].forEach(function (k) {
+          if (!isStr(h.quiz[k])) errors.push('honesty.quiz.' + k + ' must be a string');
+        });
+        if (!Array.isArray(h.quiz.options) || h.quiz.options.some(function (x) { return !isStr(x); }))
+          errors.push('honesty.quiz.options must be a list of strings');
+      }
+    }
     if (input.safety !== undefined && !isObj(input.safety))
       errors.push('safety must be an object');
     return { ok: errors.length === 0, errors: errors, missing: missing,
@@ -99,6 +127,16 @@
       story: rows(custom.story, fallback.story),
       terms: rows(custom.terms, fallback.terms),
       checks: pick(custom.checks, fallback.checks),
+      honesty: isObj(custom.honesty) ? {
+        cards: rows(custom.honesty.cards, fallback.honesty.cards),
+        checks: pick(custom.honesty.checks, fallback.honesty.checks),
+        quiz: isObj(custom.honesty.quiz) ? {
+          question: pick(custom.honesty.quiz.question, fallback.honesty.quiz.question),
+          options: pick(custom.honesty.quiz.options, fallback.honesty.quiz.options),
+          right: pick(custom.honesty.quiz.right, fallback.honesty.quiz.right),
+          wrong: pick(custom.honesty.quiz.wrong, fallback.honesty.quiz.wrong)
+        } : JSON.parse(JSON.stringify(fallback.honesty.quiz))
+      } : JSON.parse(JSON.stringify(fallback.honesty)),
       safety: reviewed && isObj(custom.safety)
         ? { secrets: pick(custom.safety.secrets, fallback.safety.secrets),
             public: pick(custom.safety.public, fallback.safety.public),

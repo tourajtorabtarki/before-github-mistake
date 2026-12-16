@@ -31,6 +31,7 @@ This package was built from the real experience of creating the private **Tina-m
 - `docs/STRUCTURE-FA.md` · `docs/STRUCTURE-EN.md` — معنی Repository، Branch، Commit، README، Issue، Pull Request، Actions، Star، Fork و License به زبان ساده. / GitHub terms in plain language.
 - `docs/CHECKLIST-FA.md` · `docs/CHECKLIST-EN.md` — چک‌لیست قبل، هنگام و بعد از ساخت مخزن. / Checklist before, during, and after creating a repository.
 - `docs/HONEST-NOTES-FA.md` · `docs/HONEST-NOTES-EN.md` — یادداشت‌های صادقانهٔ Muse. / Muse's honest notes.
+- `docs/HONESTY-FA.md` · `docs/HONESTY-EN.md` — «ما با صداقت، آن‌ها بدون صداقت؟» Public و Fork، هدیهٔ MIT، راز خصوصی، تاریخچهٔ شاهد، انتخاب License، چک‌لیست و آزمون. / “We are honest — what if they aren't?” Public and forks, the MIT gift, private secrets, history as witness, license choices, checklist, and quiz.
 - `examples/commit-messages-fa.md` · `examples/commit-messages-en.md` — نمونه پیام Commit خوب و بد. / Good and bad commit message examples.
 - `tools/build-locales.py` — ساخت `locales/packs.js` از بسته‌های JSON. / Builds `locales/packs.js` from the JSON packs.
 - `tests/verify.py` — تست خودکار فایل‌ها، برابری کلیدهای زبان، نبود راز و بخش‌های کلیدی. / Automated test: files, language-key parity, secret scan, key sections.
@@ -58,6 +59,14 @@ node tests/pack-tools.test.cjs
 > Do many commits mean the app was broken? Not always!
 > If every commit says "fixed it, broke again", yes.
 > If each commit is a new feature with a passing test, the app is alive and growing.
+
+## ما با صداقت، آن‌ها بدون صداقت؟ 😂 / We are honest — what if they aren't? 😂
+
+اگر برنامه Public باشد، مردم کد را می‌بینند و می‌توانند Fork کنند؛ این ذات GitHub عمومی است. همین راهنما با مجوز MIT هدیه داده شده، پس Fork و بهترکردنش با حفظ نام و متن مجوز مشارکت است، نه دزدی. راز و اختراع منتشرنشده خصوصی می‌ماند و تاریخچهٔ Commit شاهد انتشار اول است.
+
+If an app is Public, people can see and fork the code; that is the nature of public GitHub. This guide is an MIT gift, so forking and improving it while keeping the name and license notice is contribution, not theft. Secrets and unpublished inventions stay private, and commit history witnesses the first publication.
+
+جزئیات و چک‌لیست قبل از Public: [`docs/HONESTY-FA.md`](docs/HONESTY-FA.md) · [`docs/HONESTY-EN.md`](docs/HONESTY-EN.md)
 
 ## وضعیت انتشار / Publication status
 
